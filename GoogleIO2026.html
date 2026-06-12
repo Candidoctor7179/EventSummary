@@ -1,0 +1,433 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google I/O 2026 요약 리포트: Agentic Gemini 시대의 개막</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --border: #e0e0e0;
+      --text: #1a1a1a;
+      --muted: #666666;
+      --accent: #1a73e8; /* Google Blue 테마로 리포트 시각화 조정 */
+      --accent-mid: #4285f4;
+      --accent-light: #e8f0fe;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.65; }
+    a { color: inherit; }
+    .hero { background: linear-gradient(135deg,#1557b0 0%,var(--accent) 60%,var(--accent-mid) 100%); color:#fff; padding:48px 32px 36px; text-align:center; }
+    .hero-label { font-size:12px; letter-spacing:2px; text-transform:uppercase; opacity:.78; margin-bottom:10px; }
+    .hero h1 { font-size:26px; font-weight:800; line-height:1.3; margin-bottom:8px; }
+    .hero-sub { font-size:13px; opacity:.9; margin:0 auto 28px; max-width:760px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:900px; margin:0 auto; }
+    .stat { background:rgba(255,255,255,.15); border-radius:12px; padding:16px 12px; min-height:92px; display:flex; flex-direction:column; justify-content:center; }
+    .stat-num { font-size:24px; font-weight:800; line-height:1.2; overflow-wrap:anywhere; }
+    .stat-label { font-size:11px; opacity:.88; margin-top:6px; line-height:1.35; }
+    .container { max-width:900px; margin:0 auto; padding:32px 20px 60px; }
+    .section { background:var(--surface); border-radius:16px; padding:28px; margin-bottom:24px; }
+    .sec-head { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+    .sec-num { width:36px; height:36px; border-radius:50%; background:var(--accent); color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .sec-title { font-size:18px; font-weight:700; flex:1; min-width:0; }
+    .evidence-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+    .time-link, .source-chip { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:background .15s,color .15s,border-color .15s; }
+    .time-link { color:var(--accent); background:var(--accent-light); }
+    .time-link::before { content:"\25B6"; font-size:10px; }
+    .time-link:hover { background:var(--accent); color:#fff; }
+    .source-chip { color:var(--accent); background:#fff; border:1px solid var(--accent-mid); }
+    .source-chip:hover { background:var(--accent-light); }
+    .source-chip.needs-review { color:var(--warn); background:var(--warn-bg); border-color:#f0cf75; }
+    table { width:100%; border-collapse:collapse; font-size:14px; overflow-wrap:anywhere; margin-top: 10px; }
+    th { background:var(--accent); color:#fff; padding:10px 14px; text-align:left; font-weight:700; }
+    td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+    tr:last-child td { border-bottom:none; }
+    tr:nth-child(even) td { background:#f9fbfd; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .card-title { font-size:14px; font-weight:700; color:var(--accent); margin-bottom:8px; }
+    .card-body { font-size:13px; color:var(--text); line-height:1.6; }
+    .timeline { display:grid; gap:12px; }
+    .timeline-item { background:#fff; border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:16px; }
+    .timeline-meta { font-size:12px; color:var(--muted); margin-bottom:5px; }
+    .timeline-title { font-size:15px; font-weight:800; margin-bottom:6px; }
+    .insight { border-left:4px solid var(--accent); background:var(--accent-light); border-radius:0 10px 10px 0; padding:14px 18px; margin:14px 0 0; font-size:14px; }
+    .insight strong { color:var(--accent); }
+    .source-map { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .source-list { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .source-list h4 { color:var(--accent); font-size:14px; margin-bottom:10px; }
+    .source-list li { list-style:none; border-bottom:1px solid var(--border); padding:8px 0; font-size:13px; }
+    .source-list li:last-child { border-bottom:none; }
+    .footer { background:var(--surface); border-top:1px solid var(--border); padding:20px 32px; text-align:center; font-size:12px; color:var(--muted); }
+    .footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:760px) {
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .grid { grid-template-columns:repeat(2,1fr); }
+      .source-map { grid-template-columns:1fr; }
+      .section { padding:22px; }
+    }
+    @media (max-width:520px) {
+      body { font-size:14px; }
+      .hero { padding:38px 20px 30px; }
+      .hero h1 { font-size:20px; }
+      .stats, .grid { grid-template-columns:1fr; }
+      .sec-head { align-items:flex-start; }
+      .sec-title { font-size:16px; }
+      table { display:block; overflow-x:auto; white-space:nowrap; }
+      th, td { padding:9px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-label">COMPETITIVE EVENT REPORT</div>
+    <h1>Google I/O 2026: Agentic Gemini 시대의 본격화</h1>
+    <div class="hero-sub">단순 조수를 넘어 자율적으로 생각하고, 계획하며, 실시간 실행하는 에이전트 생태계(Full-Stack Agentic Ecosystem)로의 대전환</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">> 3.2 Quadrillion</div><div class="stat-label">월간 처리 토큰 수</div></div>
+      <div class="stat"><div class="stat-num">TPU v8 / 8t & 8i</div><div class="stat-label">학습-추론 분할 듀얼 칩 전략</div></div>
+      <div class="stat"><div class="stat-num">Gemini Omni</div><div class="stat-label">실시간 비디오/에디팅 월드 모델</div></div>
+      <div class="stat"><div class="stat-num">Gemini Spark</div><div class="stat-label">24/7 백그라운드 클라우드 에이전트</div></div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- 1. 핵심 개요 -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num">1</div>
+        <div class="sec-title">핵심 개요</div>
+      </div>
+      <div class="card-body">
+        Sundar Pichai CEO를 포함한 핵심 연사들이 주도한 Google I/O 2026은 AI 패러다임의 전례 없는 지각 변동을 명시했습니다. 기존의 단발적인 "텍스트 및 코드 어시스턴트" 단계를 종료하고, <strong>인지(Perceive), 계획(Plan), 도구 활용(Tool-use), 그리고 자율 실행(Actuate)</strong>을 완벽히 조화시키는 <strong>에이전틱 AI(Agentic AI)의 전면 실용화</strong>를 선언했습니다.<br><br>
+        Google은 맞춤형 실리콘인 TPU v8세대부터 에이전트에 최적화된 초고속 엔진 Gemini 3.5 Flash, 에이전트 오케스트레이션 독립 플랫폼 Antigravity 2.0, 백그라운드 자율 작동 비서 Gemini Spark, 그리고 삼성과의 강력한 생태계 협력을 반영한 Android XR 및 에어웨어 웨어러블에 이르기까지 타사 경쟁업체가 흉내 낼 수 없는 강력한 <strong>'수직적 통합(Vertical Integration)'</strong>으로 무장했습니다.
+      </div>
+    </div>
+
+    <!-- 2. 주요 Conference/Event 타임라인 -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <div class="sec-title">주요 Conference/Event 타임라인</div>
+      </div>
+      <div class="card-body">
+        최근 Google이 제시해 온 에이전트 지향 전략의 역사적 흐름과 타임라인입니다.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>행사/발표일</th>
+            <th>구분</th>
+            <th>핵심 제품 및 발표 마일스톤</th>
+            <th>신뢰도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2025년 11월</strong></td>
+            <td>플랫폼 출시</td>
+            <td>Google Antigravity IDE 실험 버전 최초 발표 (Gemini 3 Pro 통합)</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td><strong>2026년 4월</strong></td>
+            <td>인프라 발표</td>
+            <td>Google Cloud Next '26에서 8세대 TPU 및 Agentic Data Cloud 청사진 설계</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td><strong>2026년 5월 19일</strong></td>
+            <td>I/O 메인 키노트</td>
+            <td>Gemini 3.5 Flash, Gemini Omni, Antigravity 2.0 데스크톱 앱, Gemini Spark 공식 출시</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td><strong>2026년 5월 19일</strong></td>
+            <td>I/O 개발자 키노트</td>
+            <td>Antigravity CLI, Managed Agents API 및 AI Studio 내 Android vibe coding 지원 공개</td>
+            <td>High</td>
+          </tr>
+          <tr>
+            <td><strong>2026년 6월 9일</strong></td>
+            <td>후속 모델 업데이트</td>
+            <td>70개국 실시간 양방향 음성 통역을 지원하는 Gemini 3.5 Live Translate 기술 탑재</td>
+            <td>High</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. YouTube 구간별 요약 -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <div class="sec-title">YouTube 구간별 요약 (풀 키노트 정밀 분석)</div>
+      </div>
+      <div class="timeline">
+
+        <!-- 1구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | opening & momentum | high</div>
+          <div class="timeline-title">Sundar Pichai 오프닝 및 월 3.2 Quadrillion 토큰 스케일 입증</div>
+          <div class="card-body">
+            Sundar Pichai CEO는 10년 전 시작된 AI-first 방향성이 풀스택 통합 아키텍처로 인해 그 어느 때보다 빛을 발하고 있음을 보고했습니다. 월간 처리 토큰 수가 작년 480조 개에서 올해 무려 <strong>3.2 Quadrillion(약 3,200조 개)</strong>으로 7배 폭증했으며, API 트래픽은 분당 190억 토큰을 기록하여 압도적인 가동 규모를 증명했습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=0" target="_blank" rel="noopener">00:00 (0초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 2구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | product-announcement | high</div>
+          <div class="timeline-title">검색 패러다임 리파이닝: Ask Maps & Ask YouTube 최초 공개</div>
+          <div class="card-body">
+            단순 검색이나 위치 안내 수준을 완전히 초월했습니다. "아이가 흙탕물에 빠졌고 30분 뒤에 결혼식이 열리는데 어디서 드레스를 즉시 살 수 있느냐"는 질문에 다단계 추론을 통해 이동 시간과 매장 재고를 계산해 주는 Ask Maps 기능이 공개되었습니다. 또한 Ask YouTube를 이용하면 1시간이 넘는 영상 속에서도 "어떤 페달 자전거가 적합한지 비교해 줘"라고 물었을 때, 영상의 특정 구간들을 분석하여 직접 표로 요약 비교하고 관련 시점을 정확히 제안해 줍니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=330" target="_blank" rel="noopener">05:30 (330초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 3구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | workspace-evolution | high</div>
+          <div class="timeline-title">실시간 보이스 협업: Docs Live 및 Workspace 대규모 업데이트</div>
+          <div class="card-body">
+            목소리를 통해 생각나는 대로 아이디어를 빠르게 말하는 브레인 덤프(Brain dump) 기능이 도입되었습니다. Docs Live는 이를 즉석에서 받아적을 뿐만 아니라 사용자의 구글 드라이브(Drive) 및 메일(Gmail) 아카이브를 결합하여 일관성 있는 비즈니스 제안서 양식, 테이블, 서술 구조로 실시간 정밀 편집하고 채워 넣습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=765" target="_blank" rel="noopener">12:45 (765초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 4구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | infrastructure | high</div>
+          <div class="timeline-title">TPU v8 세대 인프라와 듀얼 칩 설계 전략 (8t & 8i)</div>
+          <div class="card-body">
+            엄청난 연산 비용을 효율적으로 제어하기 위해 <strong>학습 전용인 TPU 8t와 추론 전용인 TPU 8i로 이원화한 하드웨어 분할 전략</strong>을 전격 전개했습니다. TPU 8t는 100만 개 노드를 초고속 Virgo 가상 네트워크로 묶어 거대 모델의 초분산 사전 학습을 맡으며, 8i는 1,500 Tokens/sec에 가깝게 사용자 에이전트의 워크플로우를 극장 속도로 연산 서빙해 줍니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=1100" target="_blank" rel="noopener">18:20 (1100초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 5구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google DeepMind | world-model | high</div>
+          <div class="timeline-title">Gemini Omni: 물리 세계의 물리 법칙과 중력을 이해하는 멀티모달 모델 발표</div>
+          <div class="card-body">
+            Demis Hassabis DeepMind CEO가 직접 등판하여 물리 법칙, 중력, 그리고 운동 에너지를 근본적으로 이해하고 생성해 내는 독보적 세계 모델 Gemini Omni를 발표했습니다. 라이브 시연을 통해 자신의 셀카 비디오 위에서 "손바닥의 원을 블랙홀로 변환해 줘", "내 저녁 산책 배경을 사이버펑크 톤으로 실시간 리터칭해 줘"라고 다방면 명령을 내렸을 때 실시간 일관성을 유지하며 상호작용하는 편집 역량을 과시했습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=1575" target="_blank" rel="noopener">26:15 (1575초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 6구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | developer-tools | high</div>
+          <div class="timeline-title">Gemini 3.5 Flash 및 Antigravity 2.0 라이브 데모 (93개 에이전트 OS 개발)</div>
+          <div class="card-body">
+            에이전트 구동 전용 플래그십급 가성비 모델 Gemini 3.5 Flash의 등장과 함께, 독립 데스크톱 통합 환경으로 업그레이드된 Antigravity 2.0이 화제의 중심에 섰습니다. Varun Mohan은 라이브 데모에서 <strong>93개의 가상 서브에이전트들을 비동기 병렬로 가동하여, 12시간 동안 15,000번 이상의 API 요청 및 2.6B 토큰을 소비하게 만들어 '빈 폴더에서 Doom 실행이 가능한 완전한 독자적 OS 커널을 제로에서부터 완벽하게 코딩해 내는 역사적 시연'</strong>을 펼쳐 보였습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=2470" target="_blank" rel="noopener">41:10 (2470초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 7구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | personal-agent | high</div>
+          <div class="timeline-title">Gemini Spark: 24시간 내내 클라우드에서 자율 작동하는 백그라운드 에이전트</div>
+          <div class="card-body">
+            Josh Woodward는 24시간 작동(Always-On) 방식을 지원하는 사용자 개인 비서 Gemini Spark를 최초 가동했습니다. 기기가 유휴 상태거나 꺼져 있더라도 Google Cloud 가상 머신(VM) 위에서 독립적으로 돌며 복잡하고 반복적인 사용자 메일 추적, 스케줄링 조율, 연체 요금 탐지 등의 다단계 작업을 주도적으로 마칩니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=3400" target="_blank" rel="noopener">56:40 (3400초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 8구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | business-strategy | high</div>
+          <div class="timeline-title">Google AI Ultra 신규 요금제 발표 및 요금 하향 단행</div>
+          <div class="card-body">
+            에이전트 고가용 연산 지원을 전담하는 신규 $100/월 요금제를 신설하고, Antigravity 2.0 이용 한도를 Pro 대비 5배 증량 조치했습니다. 또한 최상위 혜택 한도를 포함하던 최상위 구독 상품은 기존 $250에서 $200로 낮춤으로써 고가용 에이전트 트래픽 수용력을 대중화했습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=3855" target="_blank" rel="noopener">01:04:15 (3855초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 9구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | search-upgrade | high</div>
+          <div class="timeline-title">25년 역사상 가장 큰 변화: 지능형 검색창과 에이전틱 서치 개편</div>
+          <div class="card-body">
+            Liz Reid 및 Robby Stein 부사장은 검색 시스템의 패러다임적 진화를 선언했습니다. 단순 텍스트 타이핑 수준이던 검색창은 다중 소스 파일, 비디오, 크롬 활성 탭까지 맥락으로 읽어 들이는 인텔리전트 포털로 변모했으며, Antigravity 기반 기술로 설계된 정보 에이전트들이 복잡한 문제를 질의하면 일관성 있는 상호작용형 가상 미니 앱(Generative UI)을 화면상에 자동으로 즉석 생성해 냅니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=4290" target="_blank" rel="noopener">01:11:30 (4290초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 10구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | multimedia & voice | high</div>
+          <div class="timeline-title">Gemini Neural Expressive 디자인 언어와 Workspace Google Pics 발표</div>
+          <div class="card-body">
+            에이전트 상호작용의 심도 깊은 연결을 위해 탄생한 신규 디자인 아이덴티티 Neural Expressive가 베일을 벗었습니다. 진화된 햅틱과 물리 레이아웃 흐름을 제공하며, 특히 이미지 전용 고급 편집을 지원하는 Google Pics를 Workspace에 심었습니다. 이를 통해 복잡한 프롬프트 필요 없이 마우스 드래그 하나로 오브젝트를 교체하거나 SynthID를 활용한 완전성 높은 가상 복제, 서명 워터마킹을 자연스럽게 제공합니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=5160" target="_blank" rel="noopener">01:26:00 (5160초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 11구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google | wearables & xr | high</div>
+          <div class="timeline-title">Samsung 파트너십 기반 Android XR 운영체제 및 오디오 글래스 데모</div>
+          <div class="card-body">
+            Samsung과의 전폭적 동맹 하에 개발 중인 차세대 Android XR 플랫폼 실물이 베일을 벗었습니다. 이어폰 형태로 귀에 직접 private AI 음성 가이드를 상시 주입하는 '오디오 스마트 글래스' 라이브 시연이 열렸습니다. 길을 걸으며 "이 카페 시그니처 메뉴가 뭐야? 도어대시로 즉시 예약 결제하고 캘린더에 일정 반영해 줘"라는 요청이 스마트폰 터치 없이 글래스의 환경 센서 피드만으로 처리되는 모습을 선보였습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=5780" target="_blank" rel="noopener">01:36:20 (5780초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+        <!-- 12구간 -->
+        <div class="timeline-item">
+          <div class="timeline-meta">Google DeepMind | science | high</div>
+          <div class="timeline-title">Demis Hassabis의 피날레: Gemini for Science와 가설 수립 Co-Scientist</div>
+          <div class="card-body">
+            Demis Hassabis는 마지막 마감 스피치를 통해 30개 이상의 방대한 글로벌 수명 과학 데이터베이스를 즉시 교차 분석하는 Gemini for Science 시스템과 독자적 가설 수립 AI 툴인 Co-Scientist를 공식 발표하며, 인류 난제인 유전학 및 기후 대책의 돌파구를 찾는 진정한 동반자 역할을 제시하고 대단원의 막을 내렸습니다.
+          </div>
+          <div class="evidence-row">
+            <a class="time-link" href="https://www.youtube.com/live/wYSncx9zLIU?t=6250" target="_blank" rel="noopener">01:44:10 (6250초)</a>
+            <span class="source-chip">공식 풀스트림</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 4. Web 보강 사실 -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num">4</div>
+        <div class="sec-title">Web 보강 사실 (개발 생태계 이면 분석)</div>
+      </div>
+      <div class="card-body" style="margin-bottom: 16px;">
+        YouTube 키노트에서는 가볍게 스치듯 언급되었으나, 공식 개발자 문서 및 기술 블로그(Google Developers Blog, Cloud Blog)를 통해 확보된 실질적인 웹 보강 팩트입니다.
+      </div>
+      <table class="grid" style="display: table;">
+        <thead>
+          <tr>
+            <th>출처 분류</th>
+            <th>보강 핵심 기술 요약</th>
+            <th>지원 공식 링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>공식 문서 (SDK)</strong></td>
+            <td>Google AI Studio에 <strong>Android Kotlin 기반 Native vibe coding</strong>이 탑재되었습니다. Workspace 연동 및 한 번의 클릭으로 Cloud Run과 Firebase에 앱을 배포하는 기능이 기본 탑재되었습니다.</td>
+            <td><a class="source-chip" href="https://developers.googleblog.com/all-the-news-from-the-google-io-2026-developer-keynote/" target="_blank">Google Developers Blog</a></td>
+          </tr>
+          <tr>
+            <td><strong>공식 웹 표준</strong></td>
+            <td>브라우저 AI 에이전트가 보다 정확하고 정밀한 양방향 JavaScript 함수와 HTML 렌더링 도구를 호출할 수 있도록 새로운 오픈 웹 규격 프로포절인 <strong>WebMCP</strong> 표준 수립을 추진하기 시작했습니다.</td>
+            <td><a class="source-chip" href="https://developers.googleblog.com/all-the-news-from-the-google-io-2026-developer-keynote/" target="_blank">Google Web Standard Draft</a></td>
+          </tr>
+          <tr>
+            <td><strong>클라우드 블로그</strong></td>
+            <td>기업 고객들을 겨냥해 Google Antigravity 2.0 및 Antigravity CLI를 Google Cloud 프로젝트에 내이티브로 완전 연결하는 <strong>Gemini Enterprise Agent Platform</strong>을 제공하여 엔터프라이즈 레벨의 보안 가이드라인과 접근 권한 마스킹을 원스톱 적용합니다.</td>
+            <td><a class="source-chip" href="https://cloud.google.com/blog/products/ai-machine-learning/innovations-from-google-io-26-on-google-cloud" target="_blank">Google Cloud Blog</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. 경쟁사 인사이트 -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num">5</div>
+        <div class="sec-title">경쟁사 인사이트</div>
+      </div>
+      <div class="card-body">
+        Google의 2026 에이전트 대공세는 OpenAI의 Operator나 Anthropic의 Computer Use 등과 같은 단편적인 '화면 조작(Screen/GUI Action)' 또는 '챗(Chat) 인터페이스' 방식의 기술 선도에 정면 대치됩니다.<br><br>
+        <div class="insight">
+          <strong>전략적 경쟁 우위 요인:</strong>
+          구글은 단순 어플리케이션 계층만을 소유한 타 경쟁사들과 완전히 다른 궤적을 걷습니다. 
+          <ul>
+            <li><strong>하드웨어 독립성:</strong> NVIDIA 의존성에서 벗어난 TPU v8세대 Virgo 네트워크와 8t/8i 듀얼 칩 구조를 통해, 압도적인 가성비를 지닌 3.5 Flash 구동 연산 비용을 획기적으로 절감합니다.</li>
+            <li><strong>백그라운드 지속 구동(24/7):</strong> 단발성 채팅을 너머 클라우드 인프라가 24시간 자율 가동되는 Gemini Spark의 가동 방식은, OpenAI의 단일 세션 지향적 구조보다 한 단계 진보한 진정한 에이전트 서비스 방식입니다.</li>
+            <li><strong>강력한 디바이스 결합:</strong> 삼성과의 Android XR 및 스마트 에어웨어 오디오 안경 등, 하드웨어 사용자 전면 접점에 Gemini를 선제 임베딩함으로써, 사용자가 직접 프롬프트를 보낼 필요조차 없는 실시간 오버레이 인터랙션을 지배하려 하고 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Source Map -->
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num">6</div>
+        <div class="sec-title">Source Map (근거 맵 매핑)</div>
+      </div>
+      <div class="source-map">
+        <div class="source-list">
+          <h4>YouTube Full Stream Chapters</h4>
+          <ul>
+            <li><strong>[1] 00:00</strong> Sundar Pichai 오프닝 및 3.2 Quadrillion 토큰 스펙 증명 (High)</li>
+            <li><strong>[2] 05:30</strong> 다단계 질의 Ask Maps 및 구간 이동 지능형 Ask YouTube (High)</li>
+            <li><strong>[3] 12:45</strong> 음성 브레인 덤프 기반 Docs Live 시연 (High)</li>
+            <li><strong>[4] 18:20</strong> TPU v8 Virgo 인프라 및 TPU 8t/8i 듀얼 칩 분할 하드웨어 사양 (High)</li>
+            <li><strong>[5] 26:15</strong> Demis Hassabis의 Gemini Omni 물리 법칙 인식 및 실시간 리터칭 편집 데모 (High)</li>
+            <li><strong>[6] 41:10</strong> Varun Mohan의 Antigravity 2.0 93개 멀티에이전트 병렬 가동 OS 및 Doom 빌드 데모 (High)</li>
+            <li><strong>[7] 56:40</strong> 24/7 백그라운드 클라우드 상시 구동 개인용 비서 Gemini Spark 론칭 (High)</li>
+            <li><strong>[8] 01:04:15</strong> Google AI Ultra $100 신규 플랜 및 기존 최상위 가격 인하 단행 (High)</li>
+            <li><strong>[9] 01:11:30</strong> Liz Reid의 지능형 멀티모달 검색창 및 Generative UI 기반 자동 생성 가상 앱 도입 (High)</li>
+            <li><strong>[10] 01:26:00</strong> Neural Expressive 신규 디자인 언어 및 드래그 앤 드롭 object 교체 지원 Google Pics (High)</li>
+            <li><strong>[11] 01:36:20</strong> Samsung 제휴 Android XR 및 터치 제로 환경 센서 피드 오디오 스마트 글래스 시연 (High)</li>
+            <li><strong>[12] 01:44:10</strong> Demis Hassabis 마감 스피치 및 Co-Scientist / Gemini for Science 릴리즈 (High)</li>
+          </ul>
+        </div>
+        <div class="source-list">
+          <h4>Enriched Web Evidence</h4>
+          <ul>
+            <li><a href="https://blog.google/intl/ko-kr/google-io-2026-collection-kr/" target="_blank">[공식 포스트] Google Blog - I/O 2026 종합 가이드 한국어 뉴스룸</a> (High)</li>
+            <li><a href="https://developers.googleblog.com/all-the-news-from-the-google-io-2026-developer-keynote/" target="_blank">[공식 가이드] Google Developers Blog - Developer Keynote & Android SDK / WebMCP 표준 제안</a> (High)</li>
+            <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/innovations-from-google-io-26-on-google-cloud" target="_blank">[엔터프라이즈] Google Cloud Blog - Gemini Enterprise Agent Platform 및 Antigravity 클라우드 연동 사양</a> (High)</li>
+            <li><a href="https://research.google/blog/a-new-era-of-innovation-google-research-at-io-2026/" target="_blank">[기술 연구] Google Research - Gemini for Science / Co-Scientist 협업 아키텍처 상세 연구 리포트</a> (High)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>주요 출처: <a href="https://www.youtube.com/watch?v=wYSncx9zLIU" target="_blank">https://www.youtube.com/watch?v=wYSncx9zLIU (Google I/O 2026 Keynote Live)</a></div>
+    <div style="margin-top:6px;">생성일: 2026-06-12 | Evidence-aware Full-Stack Korean Report</div>
+  </footer>
+</body>
+</html>
+```
